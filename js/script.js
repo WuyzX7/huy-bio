@@ -365,36 +365,61 @@ if (copyButton && copyLabel) {
 }
 
 
-/* ========================================
-   4. REVEAL ANIMATION
-======================================== */
+
+/* =========================
+   REVEAL ANIMATION
+========================= */
 
 const revealElements = document.querySelectorAll(".reveal");
+
 const prefersReducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
 );
 
-if (prefersReducedMotion.matches || !("IntersectionObserver" in window)) {
+// Luôn hiển thị nếu không cần hoặc không thể chạy animation
+function showAllRevealElements() {
     revealElements.forEach((element) => {
         element.classList.add("is-visible");
     });
-} else {
-    const revealObserver = new IntersectionObserver(
-        (entries, observer) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("is-visible");
-                    observer.unobserve(entry.target);
-                }
-            });
-        },
-        {
-            threshold: 0.12,
-            rootMargin: "0px 0px -20px 0px"
-        }
-    );
+}
 
-    revealElements.forEach((element) => {
-        revealObserver.observe(element);
-    });
+if (
+    prefersReducedMotion.matches ||
+    !("IntersectionObserver" in window)
+) {
+    showAllRevealElements();
+} else {
+    try {
+        const revealObserver = new IntersectionObserver(
+            (entries, observer) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            {
+                threshold: 0.12,
+                rootMargin: "0px 0px -20px 0px"
+            }
+        );
+
+        revealElements.forEach((element) => {
+            revealObserver.observe(element);
+        });
+
+        // Chỉ bật trạng thái ẩn sau khi Observer khởi tạo thành công
+        document.documentElement.classList.add("reveal-enabled");
+
+        // Dự phòng: không để nội dung bị ẩn mãi
+        window.setTimeout(() => {
+            showAllRevealElements();
+            revealObserver.disconnect();
+        }, 3000);
+
+    } catch (error) {
+        console.error("Reveal animation error:", error);
+        showAllRevealElements();
+    }
 }
