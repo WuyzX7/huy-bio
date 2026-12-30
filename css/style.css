@@ -638,6 +638,11 @@ button {
         opacity 0.65s var(--ease),
         transform 0.65s var(--ease);
 }
+/* TEMPORARY DEBUG: FORCE CONTENT VISIBLE */
+.reveal {
+    opacity: 1 !important;
+    transform: none !important;
+}
 
 .reveal.is-visible {
     opacity: 1;
