@@ -631,23 +631,30 @@ button {
     outline-offset: 4px;
 }
 
+
+/* =========================
+   REVEAL ANIMATION
+========================= */
+
 .reveal {
-    opacity: 0;
-    transform: translateY(12px);
+    opacity: 1;
+    transform: none;
     transition:
         opacity 0.65s var(--ease),
         transform 0.65s var(--ease);
 }
-/* TEMPORARY DEBUG: FORCE CONTENT VISIBLE */
-.reveal {
-    opacity: 1 !important;
-    transform: none !important;
+
+/* Chỉ ẩn nội dung khi JavaScript đã khởi tạo thành công */
+html.reveal-enabled .reveal {
+    opacity: 0;
+    transform: translateY(12px);
 }
 
-.reveal.is-visible {
+html.reveal-enabled .reveal.is-visible {
     opacity: 1;
     transform: translateY(0);
 }
+
 
 .profile-header.reveal { transition-delay: 0.08s; }
 .social-links.reveal { transition-delay: 0.16s; }
