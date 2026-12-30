@@ -232,6 +232,7 @@ if (canvas) {
 }
 
 
+
 /* ========================================
    2. MUSIC PLAYER
 ======================================== */
@@ -245,22 +246,44 @@ const musicButton = document.getElementById(
 );
 
 if (music && musicButton) {
+
+    // Đồng bộ giao diện khi nhạc phát
+    music.addEventListener("play", () => {
+        musicButton.textContent = "Ⅱ";
+
+        musicButton.setAttribute(
+            "aria-label",
+            "Pause music"
+        );
+
+        musicButton.setAttribute(
+            "aria-pressed",
+            "true"
+        );
+    });
+
+    // Đồng bộ giao diện khi nhạc dừng
+    music.addEventListener("pause", () => {
+        musicButton.textContent = "▶";
+
+        musicButton.setAttribute(
+            "aria-label",
+            "Play music"
+        );
+
+        musicButton.setAttribute(
+            "aria-pressed",
+            "false"
+        );
+    });
+
+    // Xử lý khi nhấn nút
     musicButton.addEventListener("click", async () => {
+
         if (music.paused) {
+
             try {
                 await music.play();
-
-                musicButton.textContent = "Ⅱ";
-
-                musicButton.setAttribute(
-                    "aria-label",
-                    "Pause music"
-                );
-
-                musicButton.setAttribute(
-                    "aria-pressed",
-                    "true"
-                );
 
             } catch (error) {
                 console.error(
@@ -268,20 +291,11 @@ if (music && musicButton) {
                     error
                 );
             }
+
         } else {
             music.pause();
-
-            musicButton.textContent = "▶";
-
-            musicButton.setAttribute(
-                "aria-label",
-                "Play music"
-            );
-
-            musicButton.setAttribute(
-                "aria-pressed",
-                "false"
-            );
         }
+
     });
 }
+
