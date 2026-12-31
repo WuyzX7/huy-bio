@@ -751,8 +751,17 @@ html.reveal-enabled .reveal.is-visible {
         transition-duration: 0.01ms !important;
     }
 
-    .reveal {
-        opacity: 1;
-        transform: none;
+html.reveal-enabled .reveal,
+html.reveal-enabled .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
+}
+@media (max-width: 600px) {
+    .background-glow {
+        width: 320px;
+        height: 320px;
+        filter: blur(85px);
+        opacity: 0.4;
     }
 }
