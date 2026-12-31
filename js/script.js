@@ -154,10 +154,16 @@ if (canvas) {
             }
         });
 
-        window.addEventListener("resize", () => {
-            resizeCanvas();
-            startParticles();
-        });
+        let resizeTimer = null;
+
+window.addEventListener("resize", () => {
+    window.clearTimeout(resizeTimer);
+
+    resizeTimer = window.setTimeout(() => {
+        resizeCanvas();
+        startParticles();
+    }, 120);
+});
 
         reduceMotion.addEventListener("change", () => {
             if (reduceMotion.matches) {
@@ -257,10 +263,18 @@ if (music && musicButton) {
     });
 
     music.addEventListener("error", () => {
-        console.error("Không thể tải file nhạc. Kiểm tra assets/music.mp3.");
-        musicButton.disabled = false;
-        updateMusicState();
-    });
+    console.error("Không thể tải file nhạc. Kiểm tra assets/music.mp3.");
+
+    musicButton.disabled = true;
+    musicButton.setAttribute("aria-label", "Music unavailable");
+
+    updateMusicState();
+});
+
+music.addEventListener("canplay", () => {
+    musicButton.disabled = false;
+    updateMusicState();
+});
 
     musicButton.addEventListener("click", async () => {
         if (music.paused) {
@@ -333,6 +347,7 @@ async function copyText(text) {
     }
 }
 
+let copyTimeout = null;
 if (copyButton && copyLabel) {
     copyButton.addEventListener("click", async () => {
         const originalLabel = "Copy link";
@@ -357,7 +372,8 @@ if (copyButton && copyLabel) {
             }
         }
 
-        window.setTimeout(() => {
+        window.clearTimeout(copyTimeout);
+                copyTimeout = window.setTimeout(() => {
             copyLabel.textContent = originalLabel;
             copyButton.classList.remove("is-copied");
         }, 1800);
